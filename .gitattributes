@@ -1,2 +1,34 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+def play():
+  import random
+  credit = int(input("ENTER YOU TOTAL CREDIT:"))
+  symbols = ['🍒',' 🍇', '🍉', '7️⃣']
+  symbols2 = ['🍒-1000','🍇-400', '🍉-500', '7️⃣ -5000']
+  for items in symbols2:
+    print(items)
+  print("WELCOME TO THE SLOT MACHINE GAME!")
+  while credit >=400:
+    result = random.choices(symbols,k=3)
+    print(f'{result[0]} | {result[1]} | {result[2]}')
+    if all(item =='🍒' for item in result):
+      credit+=1000
+      print("YOU WON!!!,YOUR CREDIT IS NOW :",credit)
+    elif all(item ==' 🍇' for item in result):
+      credit+=400
+      print("YOU WON!!!,YOUR CREDIT IS NOW:",credit)
+    elif all(item =='🍉' for item in result):
+      credit+=500
+      print("YOU WON!!!, YOUR CREDIT IS NOW:",credit)
+    elif all(item == '7️⃣' for item in result):
+      credit+=5000
+      print("!!JACKPOT!!,YOUR CREDIT IS NOW:",credit)
+    else:
+      credit -=400
+      print("THANKS FOR PLAYING, YOUR CREDIT IS NOW:",credit)
+    continue_playing =input("DO YOU WANT TO PLAY AGIAN(Y/N):").upper()
+    if continue_playing !='Y':
+      break
+    print("GAME OVER! FINAL CREDITS:",credit)
+
+play()
